@@ -1,5 +1,5 @@
-export default Xash3D;
-declare function Xash3D(moduleArg?: {}): Promise<{
+export = Module;
+declare function Module(moduleArg?: {}): Promise<{
     Module: {};
     FS: {
         root: null;
@@ -13,12 +13,20 @@ declare function Xash3D(moduleArg?: {}): Promise<{
         ignorePermissions: boolean;
         filesystems: null;
         syncFSRequests: number;
-        readFiles: {};
         ErrnoError: {
             new (errno: any): {
                 name: string;
                 errno: any;
+                code: string | undefined;
+                message: string;
+                stack?: string;
+                cause?: unknown;
             };
+            captureStackTrace(targetObject: object, constructorOpt?: Function): void;
+            captureStackTrace(targetObject: object, constructorOpt?: Function): void;
+            prepareStackTrace(err: Error, stackTraces: NodeJS.CallSite[]): any;
+            stackTraceLimit: number;
+            isError(value: unknown): value is Error;
         };
         FSStream: {
             new (): {
@@ -231,32 +239,149 @@ declare function Xash3D(moduleArg?: {}): Promise<{
         forceLoadFile(obj: any): true | undefined;
         createLazyFile(parent: any, name: any, url: any, canRead: any, canWrite: any): any;
     };
-    HEAPU32: undefined;
-    HEAP32: undefined;
-    HEAP16: undefined;
-    HEAP8: undefined;
-    HEAPU8: undefined;
-    getValue: (ptr: any, type?: string) => any;
-    addFunction: (func: any, sig: any) => any;
+    SOCKFS: {
+        websocketArgs: {};
+        callbacks: {};
+        on(event: any, callback: any): void;
+        emit(event: any, param: any): void;
+        mount(mount: any): {
+            node_ops: {};
+            stream_ops: {};
+            readMode: number;
+            writeMode: number;
+            mounted: null;
+            parent: any;
+            mount: any;
+            id: number;
+            name: any;
+            mode: any;
+            rdev: any;
+            atime: number;
+            mtime: number;
+            ctime: number;
+            get read(): boolean;
+            set read(val: boolean);
+            get write(): boolean;
+            set write(val: boolean);
+            get isFolder(): boolean;
+            get isDevice(): boolean;
+        };
+        createSocket(family: any, type: any, protocol: any): {
+            family: any;
+            type: any;
+            protocol: any;
+            server: null;
+            error: null;
+            peers: {};
+            pending: never[];
+            recv_queue: never[];
+            sock_ops: {
+                createPeer(sock: any, addr: any, port: any): {
+                    addr: any;
+                    port: any;
+                    socket: any;
+                    msg_send_queue: never[];
+                };
+                getPeer(sock: any, addr: any, port: any): any;
+                addPeer(sock: any, peer: any): void;
+                removePeer(sock: any, peer: any): void;
+                handlePeerEvents(sock: any, peer: any): void;
+                poll(sock: any): number;
+                ioctl(sock: any, request: any, arg: any): 0 | 28;
+                close(sock: any): number;
+                bind(sock: any, addr: any, port: any): void;
+                connect(sock: any, addr: any, port: any): void;
+                listen(sock: any, backlog: any): void;
+                accept(listensock: any): any;
+                getname(sock: any, peer: any): {
+                    addr: any;
+                    port: any;
+                };
+                sendmsg(sock: any, buffer: any, offset: any, length: any, addr: any, port: any): any;
+                recvmsg(sock: any, length: any): {
+                    buffer: Uint8Array<any>;
+                    addr: any;
+                    port: any;
+                } | null;
+            };
+        };
+        getSocket(fd: any): any;
+        stream_ops: {
+            poll(stream: any): any;
+            ioctl(stream: any, request: any, varargs: any): any;
+            read(stream: any, buffer: any, offset: any, length: any, position: any): any;
+            write(stream: any, buffer: any, offset: any, length: any, position: any): any;
+            close(stream: any): void;
+        };
+        nextname(): any;
+        websocket_sock_ops: {
+            createPeer(sock: any, addr: any, port: any): {
+                addr: any;
+                port: any;
+                socket: any;
+                msg_send_queue: never[];
+            };
+            getPeer(sock: any, addr: any, port: any): any;
+            addPeer(sock: any, peer: any): void;
+            removePeer(sock: any, peer: any): void;
+            handlePeerEvents(sock: any, peer: any): void;
+            poll(sock: any): number;
+            ioctl(sock: any, request: any, arg: any): 0 | 28;
+            close(sock: any): number;
+            bind(sock: any, addr: any, port: any): void;
+            connect(sock: any, addr: any, port: any): void;
+            listen(sock: any, backlog: any): void;
+            accept(listensock: any): any;
+            getname(sock: any, peer: any): {
+                addr: any;
+                port: any;
+            };
+            sendmsg(sock: any, buffer: any, offset: any, length: any, addr: any, port: any): any;
+            recvmsg(sock: any, length: any): {
+                buffer: Uint8Array<any>;
+                addr: any;
+                port: any;
+            } | null;
+        };
+    };
+    DNS: {
+        address_map: {
+            id: number;
+            addrs: {};
+            names: {};
+        };
+        lookup_name(name: any): any;
+        lookup_addr(addr: any): any;
+    };
+    HEAPU32: Uint32Array<ArrayBufferLike>;
+    HEAP32: Int32Array<ArrayBufferLike>;
+    HEAP16: Int16Array<ArrayBufferLike>;
+    HEAP8: Int8Array<ArrayBufferLike>;
+    HEAPU8: Uint8Array<ArrayBufferLike>;
+    getValue: (ptr: number, type?: string) => any;
+    addFunction: (func: any, sig?: string | undefined) => any;
     removeFunction: (index: any) => void;
-    setValue: (ptr: any, value: any, type?: string) => void;
+    setValue: (ptr: number, value: number, type?: string) => void;
     writeArrayToMemory: (array: any, buffer: any) => void;
-    intArrayFromString: (stringy: any, dontAddNull: any, length: any) => any[];
-    writeSockaddr: (sa: any, family: any, addr: any, port: any, addrlen: any) => 0 | 5;
+    intArrayFromString: (arg0: string, arg1?: boolean | undefined, arg2?: number | undefined) => any;
+    writeSockaddr: (sa: any, family: any, addr: any, port: any, addrlen?: number | undefined) => 0 | 5;
     readSockaddr: (sa: any, salen: any) => {
         errno: number;
         family?: undefined;
         addr?: undefined;
         port?: undefined;
     } | {
-        family: any;
+        family: 2 | 10;
         addr: string;
         port: any;
         errno?: undefined;
     };
     AsciiToString: (ptr: any) => string | undefined;
-    _malloc: undefined;
+    _malloc: () => any;
     addRunDependency: (id: any) => void;
     removeRunDependency: (id: any) => void;
     start: () => void;
 }>;
+declare namespace Module {
+    export { Module as default };
+}

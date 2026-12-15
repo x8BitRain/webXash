@@ -5,4 +5,4 @@ export const DEFAULT_GL4ES_LIBRARY = "libref_webgl2.wasm";
 export const DEFAULT_SOFT_LIBRARY = "libref_soft.wasm";
 export const DEFAULT_MENU_LIBRARY = "cl_dlls/menu_emscripten_wasm32.wasm";
 export const DEFAULT_CLIENT_LIBRARY = "cl_dlls/client_emscripten_wasm32.wasm";
-export const DEFAULT_SERVER_LIBRARY = "dlls/hl_emscripten_wasm32.so";
+export const DEFAULT_SERVER_LIBRARY = "dlls/hl_emscripten_wasm32.wasm";

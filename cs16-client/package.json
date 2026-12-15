@@ -2,7 +2,7 @@
   "name": "cs16-client",
   "version": "0.1.2+commit.15278ca",
   "description": "cs16-client emscripten port",
-  "homepage": "https://github.com/yohimik/webxash3d-fwgs",
+  "homepage": "https://github.com/x8BitRain/webxash3d-fwgs",
   "scripts": {
     "build:wasm": "docker build --progress=plain -t cs-builder . && docker run --rm -v \"$(pwd)/dist:/out\" cs-builder",
     "build": "npm run clean && npm run build:wasm",

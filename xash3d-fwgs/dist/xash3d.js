@@ -251,10 +251,12 @@ export class Xash3D {
             arguments: args,
             ...(this.opts.module ?? {}),
             print: (log) => {
+                console.log(log);
                 this.invokeWaitLogs(log);
                 this.opts.module?.print?.(log);
             },
             printErr: (log) => {
+                console.error(log);
                 this.invokeWaitLogs(log);
                 this.opts.module?.printErr?.(log);
             },

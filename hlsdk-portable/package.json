@@ -1,8 +1,8 @@
 {
   "name": "hlsdk-portable",
-  "version": "0.1.2+commit.5fae1fb",
+  "version": "0.1.3+commit.8c5b284",
   "description": "HLSDK emscripten port",
-  "homepage": "https://github.com/yohimik/webxash3d-fwgs",
+  "homepage": "https://github.com/x8BitRain/webxash3d-fwgs",
   "scripts": {
     "build:wasm": "docker build --progress=plain -t hlsdk-builder . && docker run --rm -v \"$(pwd)/dist:/out\" hlsdk-builder",
     "build": "npm run clean && npm run build:wasm",
@@ -41,7 +41,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yohimik/webxash3d-fwgs.git"
+    "url": "git+https://github.com/x8BitRain/webxash3d-fwgs.git"
   },
   "author": "yohimik",
   "license": "MIT"

@@ -1,8 +1,8 @@
 {
   "name": "xash3d-fwgs",
-  "version": "1.2.1+commit.f1fde32",
+  "version": "1.2.2+commit.7c58854",
   "description": "Xash3D-FWGS emscripten port",
-  "homepage": "https://github.com/yohimik/webxash3d-fwgs",
+  "homepage": "https://github.com/x8BitRain/webxash3d-fwgs",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
@@ -10,6 +10,10 @@
     "build:ts": "node --loader ts-node/esm scripts/patch-emscripten-js.mts && tsc -p tsconfig.build.json",
     "build": "npm run clean && npm run build:wasm && npm run build:ts",
     "clean": "rm -rf ./dist && rm -rf ./lib/generated/xash.js"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
   "files": [
     "dist/**/*"
@@ -31,7 +35,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yohimik/webxash3d-fwgs.git"
+    "url": "git+https://github.com/x8BitRain/webxash3d-fwgs.git"
   },
   "keywords": [
     "xash3d",
@@ -56,7 +60,7 @@
   "author": "yohimik",
   "license": "MIT",
   "devDependencies": {
-    "@types/node": "^24.8.1",
+    "@types/node": "^24.13.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   }
