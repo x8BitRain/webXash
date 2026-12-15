@@ -130,6 +130,7 @@ export class Xash3DWebRTC extends Xash3D {
 
   sendto(packet: Packet) {
     if (!this.channel) return;
-    this.channel.send(packet.data);
+    // Engine packets live in plain (non-shared) wasm memory.
+    this.channel.send(packet.data as Int8Array<ArrayBuffer>);
   }
 }

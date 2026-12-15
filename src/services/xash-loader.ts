@@ -71,7 +71,6 @@ export interface PostLoadOptions {
   xash: Xash3D;
   selectedGame: Enumify<typeof GAME_SETTINGS>;
   customGameArg: string;
-  enableCheats?: boolean;
 }
 
 export interface FullStartOptions {
@@ -493,6 +492,10 @@ class XashLoader {
     if (options.enableConsole) {
       args.push(CONSOLE_ARG);
     }
+    
+    if (options.enableCheats) {
+      args.push('+sv_cheats', '1');
+    }
 
     if (options.selectedLocalFolder) {
       args.push('-game');
@@ -585,10 +588,6 @@ class XashLoader {
         : options.customGameArg;
 
     await SaveManager.transferSavesToGame(gameId);
-
-    if (options.enableCheats) {
-      options.xash.Cmd_ExecuteString('sv_cheats 1');
-    }
   }
 
   public static removeReloadListener() {

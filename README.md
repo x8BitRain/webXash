@@ -2,7 +2,7 @@
 
 https://x8bitrain.github.io/webXash/
 
-Play Half-Life 1 and Counter-Strike 1.6 in your browser with [Xash3d-FWGS-webassembly](https://github.com/yohimik/webxash3d-fwgs)!
+Play Half-Life 1 and Counter-Strike 1.6 in your browser with [Xash3d-FWGS-webassembly](https://github.com/x8BitRain/webxash3d-fwgs)!
 
 ![image](https://github.com/user-attachments/assets/46d9265a-8e1a-4f80-8419-f7b04aa7925b)
 
@@ -72,9 +72,9 @@ Before you select the folder you need to specify which game folder to launch usi
 
 For multiplayer setups you need to use the following servers in docker containers from webxash3d-fwgs:
 
-For HL1DM use [hl-web-server](https://github.com/yohimik/webxash3d-fwgs/tree/main/docker/hl-web-server) 
+For HL1DM use [hl-web-server](https://github.com/x8BitRain/webxash3d-fwgs/tree/main/docker/hl-web-server) 
 
-For CS 1.6 use [cs-web-server](https://github.com/yohimik/webxash3d-fwgs/tree/main/docker/cs-web-server)
+For CS 1.6 use [cs-web-server](https://github.com/x8BitRain/webxash3d-fwgs/tree/main/docker/cs-web-server)
 
 These servers work over the internet and over LAN.
 
@@ -120,17 +120,23 @@ You'd be better off downloading the xash3D [mobile ports](https://github.com/FWG
 
 #### There is a bug in this game port, do I submit a bug report here?
 
-Nope, I'm not the maintainer of this port, I just wrote a frontend for it, please submit issues to the engine port repo instead: https://github.com/yohimik/webxash3d-fwgs
+Please submit issues to the engine port repo instead: https://github.com/x8BitRain/webxash3d-fwgs
 
 ## Building/developing
 Clone the repo:
 
+The engine and game binaries are built from the [webxash3d-fwgs](https://github.com/x8BitRain/webxash3d-fwgs) submodule with Docker (Docker Desktop must be running):
+
 ```bash
-git clone https://github.com/x8BitRain/webXash.git
+git clone --recurse-submodules https://github.com/x8BitRain/webXash.git
 
 cd webXash
 
-./setup-xash.sh
+bun run build:xash   # builds into public/xash3d-fwgs, public/hlsdk-portable, public/cs16-client
 
-npm run dev
+bun install
+
+bun run dev
 ```
+
+`bun run build:xash -- --latest` moves the submodule to the latest `main` before building. `bun run deploy` rebuilds the binaries, builds the site and publishes it to GitHub Pages.

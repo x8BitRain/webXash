@@ -6,38 +6,42 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite build",
+    "typecheck": "tsrs --noEmit -p tsconfig.json && tsrs --noEmit -p tsconfig.node.json && tsrs --noEmit -p scripts/tsconfig.json && vue-tsc --noEmit -p tsconfig.json",
+    "build": "bun run typecheck && vite build",
     "preview": "vite preview",
-    "deploy": "bun run build && touch 'dist/.nojekyll' && gh-pages -d dist"
+    "build:xash": "bun scripts/build-xash.ts",
+    "deploy": "bun run build:xash && bun install && bun run build && touch 'dist/.nojekyll' && gh-pages -d dist"
   },
   "dependencies": {
     "idb-keyval": "6.2.2",
-    "cs16-client": "0.1.2",
+    "cs16-client": "file:./public/cs16-client",
     "fflate": "0.8.2",
     "gh-pages": "^6.3.0",
-    "hlsdk-portable": "0.1.2",
+    "hlsdk-portable": "file:./public/hlsdk-portable",
     "pinia": "3.0.3",
     "pinia-plugin-persistedstate": "^4.4.1",
     "vue": "3.5.13",
-    "xash3d-fwgs": "1.2.2"
+    "xash3d-fwgs": "file:./public/xash3d-fwgs"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "5.2.3",
-    "@vue/tsconfig": "0.7.0",
-    "typescript": "5.8.3",
-    "vite": "latest",
-    "vue-tsc": "2.2.8",
-    "sass-embedded": "1.81.0",
     "@eslint/js": "9.20.0",
     "@rushstack/eslint-patch": "1.10.5",
+    "@types/bun": "^1.4.5",
+    "@types/node": "22.15.30",
+    "@vitejs/plugin-vue": "5.2.3",
     "@vue/eslint-config-prettier": "10.2.0",
     "@vue/eslint-config-typescript": "14.4.0",
+    "@vue/tsconfig": "0.7.0",
     "eslint": "9.20.1",
     "eslint-config-prettier": "10.0.1",
     "eslint-plugin-vue": "9.32.0",
-    "typescript-eslint": "8.24.1",
-    "vue-eslint-parser": "9.4.3",
     "prettier": "3.5.1",
-    "@types/node": "22.15.30"
+    "sass-embedded": "1.81.0",
+    "tsrs": "^7.1.0-rc.4",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.24.1",
+    "vite": "latest",
+    "vue-eslint-parser": "9.4.3",
+    "vue-tsc": "2.2.8"
   }
 }

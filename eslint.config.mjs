@@ -80,7 +80,7 @@ export default ts.config(
   },
   prettier,
   {
-    ignores: ['**/dist/*', 'node_modules', 'public', 'src-tauri'],
+    ignores: ['**/dist/*', 'node_modules', 'public', 'src-tauri', 'webxash3d-fwgs'],
   },
 );
 

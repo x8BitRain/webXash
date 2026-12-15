@@ -82,7 +82,6 @@ const onZipSelect = async () => {
         xash,
         selectedGame: selectedGame.value,
         customGameArg: customGameArg.value,
-        enableCheats: enableCheats.value,
       });
 
       await XashLoader.initConsoleCallbacks(
